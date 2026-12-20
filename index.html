@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOYKAN AKADEMİ</title>
+  <meta name="description" content="SOYKAN AKADEMİ: İngilizce, YDUS, TUS ve tıp fakültesi bağlantıları tek sayfada.">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1d2433;
+      --muted: #5b6475;
+      --brand: #0f3d75;
+      --accent: #c8102e;
+      --border: #e2e6ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, var(--brand), #1b5aa6);
+      color: #fff;
+      text-align: center;
+      padding: 48px 16px 36px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      letter-spacing: 3px;
+    }
+    header p { margin: 8px 0 0; opacity: .9; }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 8px;
+    }
+    nav a {
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    nav a:hover, nav a:focus { background: var(--bg); }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    section { margin-top: 32px; scroll-margin-top: 70px; }
+    section h2 {
+      color: var(--brand);
+      border-left: 5px solid var(--accent);
+      padding-left: 12px;
+      margin-bottom: 6px;
+    }
+    section > p { color: var(--muted); margin-top: 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform .15s, box-shadow .15s, border-color .15s;
+    }
+    .card:hover, .card:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(15, 61, 117, .12);
+      border-color: var(--brand);
+    }
+    .card strong { display: block; color: var(--brand); margin-bottom: 4px; }
+    .card span { font-size: .9rem; color: var(--muted); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem;
+      padding: 24px 16px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>SOYKAN AKADEMİ</h1>
+    <p>İngilizce · YDUS · TUS · Tıp Fakülteleri</p>
+  </header>
+
+  <nav>
+    <a href="#ingilizce">İngilizce</a>
+    <a href="#ydus">YDUS</a>
+    <a href="#tus">TUS</a>
+    <a href="#fakulteler">Fakülteler</a>
+  </nav>
+
+  <main>
+
+    <section id="ingilizce">
+      <h2>İngilizce</h2>
+      <p>YDS, YÖKDİL ve genel İngilizce çalışmaları için kaynaklar.</p>
+      <div class="grid">
+        <a class="card" href="https://www.osym.gov.tr" target="_blank" rel="noopener">
+          <strong>ÖSYM – YDS / YÖKDİL</strong>
+          <span>Sınav takvimi, başvurular ve çıkmış sorular</span>
+        </a>
+        <a class="card" href="https://dictionary.cambridge.org" target="_blank" rel="noopener">
+          <strong>Cambridge Dictionary</strong>
+          <span>İngilizce sözlük ve telaffuz</span>
+        </a>
+        <a class="card" href="https://www.bbc.co.uk/learningenglish" target="_blank" rel="noopener">
+          <strong>BBC Learning English</strong>
+          <span>Dinleme, kelime ve gramer dersleri</span>
+        </a>
+        <a class="card" href="https://www.englishgrammar.org" target="_blank" rel="noopener">
+          <strong>English Grammar</strong>
+          <span>Gramer konu anlatımları ve alıştırmalar</span>
+        </a>
+        <a class="card" href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener">
+          <strong>PubMed</strong>
+          <span>Tıbbi İngilizce okuma için makaleler</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="ydus">
+      <h2>YDUS</h2>
+      <p>Yan Dal Uzmanlık Eğitimi Giriş Sınavı bağlantıları.</p>
+      <div class="grid">
+        <a class="card" href="https://www.osym.gov.tr" target="_blank" rel="noopener">
+          <strong>ÖSYM – YDUS</strong>
+          <span>Duyurular, kılavuz ve sınav takvimi</span>
+        </a>
+        <a class="card" href="https://ais.osym.gov.tr" target="_blank" rel="noopener">
+          <strong>ÖSYM AİS</strong>
+          <span>Başvuru, tercih ve sonuç işlemleri</span>
+        </a>
+        <a class="card" href="https://dokuman.osym.gov.tr" target="_blank" rel="noopener">
+          <strong>ÖSYM Doküman</strong>
+          <span>Kılavuzlar, kontenjanlar ve sayısal bilgiler</span>
+        </a>
+        <a class="card" href="https://www.saglik.gov.tr" target="_blank" rel="noopener">
+          <strong>Sağlık Bakanlığı</strong>
+          <span>Uzmanlık eğitimi mevzuatı ve duyurular</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="tus">
+      <h2>TUS</h2>
+      <p>Tıpta Uzmanlık Eğitimi Giriş Sınavı bağlantıları.</p>
+      <div class="grid">
+        <a class="card" href="https://www.osym.gov.tr" target="_blank" rel="noopener">
+          <strong>ÖSYM – TUS</strong>
+          <span>Duyurular, kılavuz ve sınav takvimi</span>
+        </a>
+        <a class="card" href="https://ais.osym.gov.tr" target="_blank" rel="noopener">
+          <strong>ÖSYM AİS</strong>
+          <span>Başvuru, tercih ve sonuç işlemleri</span>
+        </a>
+        <a class="card" href="https://dokuman.osym.gov.tr" target="_blank" rel="noopener">
+          <strong>Çıkmış Sorular ve Kılavuzlar</strong>
+          <span>ÖSYM doküman arşivi</span>
+        </a>
+        <a class="card" href="https://www.ttb.org.tr" target="_blank" rel="noopener">
+          <strong>Türk Tabipleri Birliği</strong>
+          <span>Mesleki duyurular ve haberler</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="fakulteler">
+      <h2>Tıp Fakülteleri</h2>
+      <p>Türkiye'deki başlıca tıp fakülteleri ve tercih kaynakları.</p>
+      <div class="grid">
+        <a class="card" href="https://yokatlas.yok.gov.tr" target="_blank" rel="noopener">
+          <strong>YÖK Atlas</strong>
+          <span>Fakülte taban puanları ve başarı sıralamaları</span>
+        </a>
+        <a class="card" href="https://www.yok.gov.tr" target="_blank" rel="noopener">
+          <strong>YÖK</strong>
+          <span>Yükseköğretim Kurulu</span>
+        </a>
+        <a class="card" href="https://www.hacettepe.edu.tr" target="_blank" rel="noopener">
+          <strong>Hacettepe Üniversitesi</strong>
+          <span>Tıp Fakültesi – Ankara</span>
+        </a>
+        <a class="card" href="https://www.istanbul.edu.tr" target="_blank" rel="noopener">
+          <strong>İstanbul Üniversitesi</strong>
+          <span>İstanbul Tıp Fakültesi</span>
+        </a>
+        <a class="card" href="https://www.iuc.edu.tr" target="_blank" rel="noopener">
+          <strong>İstanbul Üniversitesi-Cerrahpaşa</strong>
+          <span>Cerrahpaşa Tıp Fakültesi</span>
+        </a>
+        <a class="card" href="https://www.ankara.edu.tr" target="_blank" rel="noopener">
+          <strong>Ankara Üniversitesi</strong>
+          <span>Tıp Fakültesi – Ankara</span>
+        </a>
+        <a class="card" href="https://www.gazi.edu.tr" target="_blank" rel="noopener">
+          <strong>Gazi Üniversitesi</strong>
+          <span>Tıp Fakültesi – Ankara</span>
+        </a>
+        <a class="card" href="https://www.ege.edu.tr" target="_blank" rel="noopener">
+          <strong>Ege Üniversitesi</strong>
+          <span>Tıp Fakültesi – İzmir</span>
+        </a>
+        <a class="card" href="https://www.deu.edu.tr" target="_blank" rel="noopener">
+          <strong>Dokuz Eylül Üniversitesi</strong>
+          <span>Tıp Fakültesi – İzmir</span>
+        </a>
+        <a class="card" href="https://www.marmara.edu.tr" target="_blank" rel="noopener">
+          <strong>Marmara Üniversitesi</strong>
+          <span>Tıp Fakültesi – İstanbul</span>
+        </a>
+        <a class="card" href="https://www.atauni.edu.tr" target="_blank" rel="noopener">
+          <strong>Atatürk Üniversitesi</strong>
+          <span>Tıp Fakültesi – Erzurum</span>
+        </a>
+        <a class="card" href="https://www.ktu.edu.tr" target="_blank" rel="noopener">
+          <strong>Karadeniz Teknik Üniversitesi</strong>
+          <span>Tıp Fakültesi – Trabzon</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; <span id="yil"></span> SOYKAN AKADEMİ
+  </footer>
+
+  <script>
+    document.getElementById("yil").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
