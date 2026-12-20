@@ -96,6 +96,12 @@
       box-shadow: 0 6px 18px rgba(15, 61, 117, .12);
       border-color: var(--brand);
     }
+    .grup {
+      color: var(--brand);
+      margin: 28px 0 10px;
+      font-size: 1.15rem;
+    }
+    .card.fakulte { border-top: 3px solid var(--brand); }
     .card strong { display: block; color: var(--brand); margin-bottom: 4px; }
     .card span { font-size: .9rem; color: var(--muted); }
     footer {
@@ -111,7 +117,7 @@
 
   <header>
     <h1>SOYKAN AKADEMİ</h1>
-    <p>İngilizce · YDUS · TUS · Tıp Fakülteleri</p>
+    <p>İngilizce · YDUS · TUS · Fakülteler</p>
   </header>
 
   <nav role="tablist" aria-label="Bölümler">
@@ -197,8 +203,8 @@
     </section>
 
     <section id="fakulteler" role="tabpanel" aria-labelledby="tab-fakulteler" hidden>
-      <h2>Tıp Fakülteleri</h2>
-      <p>Türkiye'deki başlıca tıp fakülteleri ve tercih kaynakları.</p>
+      <h2>Fakülteler</h2>
+      <p>Türkiye'deki üniversitelerde bulunan fakülteler, alanlarına göre.</p>
       <div class="grid">
         <a class="card" href="https://yokatlas.yok.gov.tr" target="_blank" rel="noopener">
           <strong>YÖK Atlas</strong>
@@ -208,46 +214,124 @@
           <strong>YÖK</strong>
           <span>Yükseköğretim Kurulu</span>
         </a>
-        <a class="card" href="https://www.hacettepe.edu.tr" target="_blank" rel="noopener">
-          <strong>Hacettepe Üniversitesi</strong>
-          <span>Tıp Fakültesi – Ankara</span>
-        </a>
-        <a class="card" href="https://www.istanbul.edu.tr" target="_blank" rel="noopener">
-          <strong>İstanbul Üniversitesi</strong>
-          <span>İstanbul Tıp Fakültesi</span>
-        </a>
-        <a class="card" href="https://www.iuc.edu.tr" target="_blank" rel="noopener">
-          <strong>İstanbul Üniversitesi-Cerrahpaşa</strong>
-          <span>Cerrahpaşa Tıp Fakültesi</span>
-        </a>
-        <a class="card" href="https://www.ankara.edu.tr" target="_blank" rel="noopener">
-          <strong>Ankara Üniversitesi</strong>
-          <span>Tıp Fakültesi – Ankara</span>
-        </a>
-        <a class="card" href="https://www.gazi.edu.tr" target="_blank" rel="noopener">
-          <strong>Gazi Üniversitesi</strong>
-          <span>Tıp Fakültesi – Ankara</span>
-        </a>
-        <a class="card" href="https://www.ege.edu.tr" target="_blank" rel="noopener">
-          <strong>Ege Üniversitesi</strong>
-          <span>Tıp Fakültesi – İzmir</span>
-        </a>
-        <a class="card" href="https://www.deu.edu.tr" target="_blank" rel="noopener">
-          <strong>Dokuz Eylül Üniversitesi</strong>
-          <span>Tıp Fakültesi – İzmir</span>
-        </a>
-        <a class="card" href="https://www.marmara.edu.tr" target="_blank" rel="noopener">
-          <strong>Marmara Üniversitesi</strong>
-          <span>Tıp Fakültesi – İstanbul</span>
-        </a>
-        <a class="card" href="https://www.atauni.edu.tr" target="_blank" rel="noopener">
-          <strong>Atatürk Üniversitesi</strong>
-          <span>Tıp Fakültesi – Erzurum</span>
-        </a>
-        <a class="card" href="https://www.ktu.edu.tr" target="_blank" rel="noopener">
-          <strong>Karadeniz Teknik Üniversitesi</strong>
-          <span>Tıp Fakültesi – Trabzon</span>
-        </a>
+      </div>
+
+      <h3 class="grup">1. Sağlık Bilimleri</h3>
+      <div class="grid">
+        <div class="card fakulte">
+          <strong>Tıp Fakültesi</strong>
+        </div>
+        <div class="card fakulte">
+          <strong>Diş Hekimliği Fakültesi</strong>
+        </div>
+        <div class="card fakulte">
+          <strong>Eczacılık Fakültesi</strong>
+        </div>
+        <div class="card fakulte">
+          <strong>Sağlık Bilimleri Fakültesi</strong>
+          <span>Hemşirelik, Fizyoterapi, Beslenme ve Diyetetik vb.</span>
+        </div>
+        <div class="card fakulte">
+          <strong>Hemşirelik Fakültesi</strong>
+          <span>Bazı üniversitelerde bağımsızdır</span>
+        </div>
+        <div class="card fakulte">
+          <strong>Veteriner Fakültesi</strong>
+        </div>
+      </div>
+
+      <h3 class="grup">2. Mühendislik, Fen ve Teknoloji</h3>
+      <div class="grid">
+        <div class="card fakulte">
+          <strong>Mühendislik Fakültesi</strong>
+          <span>Bilgisayar, Elektrik-Elektronik, Makine, İnşaat vb.</span>
+        </div>
+        <div class="card fakulte">
+          <strong>Fen Fakültesi</strong>
+          <span>Matematik, Fizik, Kimya, Biyoloji, İstatistik vb.</span>
+        </div>
+        <div class="card fakulte">
+          <strong>Fen-Edebiyat Fakültesi</strong>
+          <span>Fen ve sosyal bölümleri tek çatıda toplayan yapı</span>
+        </div>
+        <div class="card fakulte">
+          <strong>Mimarlık ve Tasarım Fakültesi</strong>
+        </div>
+        <div class="card fakulte">
+          <strong>Bilgisayar ve Bilişim Bilimleri Fakültesi</strong>
+        </div>
+        <div class="card fakulte">
+          <strong>Teknoloji Fakültesi</strong>
+        </div>
+        <div class="card fakulte">
+          <strong>Havacılık ve Uzay Bilimleri Fakültesi</strong>
+        </div>
+        <div class="card fakulte">
+          <strong>Deniz Bilimleri / Gemi İnşaatı Fakültesi</strong>
+        </div>
+      </div>
+
+      <h3 class="grup">3. Sosyal, İdari ve İktisadi Bilimler</h3>
+      <div class="grid">
+        <div class="card fakulte">
+          <strong>İktisadi ve İdari Bilimler Fakültesi (İİBF)</strong>
+        </div>
+        <div class="card fakulte">
+          <strong>İşletme Fakültesi / Siyasal Bilgiler Fakültesi</strong>
+          <span>Köklü üniversitelerde ayrıdır</span>
+        </div>
+        <div class="card fakulte">
+          <strong>Hukuk Fakültesi</strong>
+        </div>
+        <div class="card fakulte">
+          <strong>İletişim Fakültesi</strong>
+        </div>
+        <div class="card fakulte">
+          <strong>İnsan ve Toplum Bilimleri Fakültesi / Edebiyat Fakültesi</strong>
+        </div>
+        <div class="card fakulte">
+          <strong>Dil ve Tarih-Coğrafya Fakültesi</strong>
+          <span>Özellikle Ankara Üniversitesi gibi köklü yapılarda</span>
+        </div>
+        <div class="card fakulte">
+          <strong>Turizm Fakültesi</strong>
+        </div>
+        <div class="card fakulte">
+          <strong>İlahiyat / İslami İlimler Fakültesi</strong>
+        </div>
+      </div>
+
+      <h3 class="grup">4. Eğitim, Sanat ve Spor</h3>
+      <div class="grid">
+        <div class="card fakulte">
+          <strong>Eğitim Fakültesi</strong>
+          <span>Öğretmenlik programları</span>
+        </div>
+        <div class="card fakulte">
+          <strong>Güzel Sanatlar Fakültesi</strong>
+        </div>
+        <div class="card fakulte">
+          <strong>Sanat ve Tasarım Fakültesi</strong>
+        </div>
+        <div class="card fakulte">
+          <strong>Spor Bilimleri Fakültesi</strong>
+        </div>
+      </div>
+
+      <h3 class="grup">5. Tarım, Orman ve Uygulamalı Alanlar</h3>
+      <div class="grid">
+        <div class="card fakulte">
+          <strong>Ziraat Fakültesi</strong>
+        </div>
+        <div class="card fakulte">
+          <strong>Orman Fakültesi</strong>
+        </div>
+        <div class="card fakulte">
+          <strong>Su Ürünleri Fakültesi</strong>
+        </div>
+        <div class="card fakulte">
+          <strong>Uygulamalı Bilimler Fakültesi</strong>
+        </div>
       </div>
     </section>
 
