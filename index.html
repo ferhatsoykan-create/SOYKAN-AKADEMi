@@ -47,20 +47,28 @@
       gap: 4px;
       padding: 8px;
     }
-    nav a {
+    nav button {
+      font: inherit;
       color: var(--brand);
-      text-decoration: none;
+      background: none;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
       font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 999px;
+      padding: 10px 20px;
     }
-    nav a:hover, nav a:focus { background: var(--bg); }
+    nav button:hover, nav button:focus-visible { background: var(--bg); }
+    nav button[aria-selected="true"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    section[hidden] { display: none; }
     main {
       max-width: 1100px;
       margin: 0 auto;
       padding: 24px 16px 48px;
     }
-    section { margin-top: 32px; scroll-margin-top: 70px; }
+    section { margin-top: 8px; }
     section h2 {
       color: var(--brand);
       border-left: 5px solid var(--accent);
@@ -106,16 +114,16 @@
     <p>İngilizce · YDUS · TUS · Tıp Fakülteleri</p>
   </header>
 
-  <nav>
-    <a href="#ingilizce">İngilizce</a>
-    <a href="#ydus">YDUS</a>
-    <a href="#tus">TUS</a>
-    <a href="#fakulteler">Fakülteler</a>
+  <nav role="tablist" aria-label="Bölümler">
+    <button role="tab" id="tab-ingilizce" aria-controls="ingilizce" aria-selected="true">İngilizce</button>
+    <button role="tab" id="tab-ydus" aria-controls="ydus" aria-selected="false" tabindex="-1">YDUS</button>
+    <button role="tab" id="tab-tus" aria-controls="tus" aria-selected="false" tabindex="-1">TUS</button>
+    <button role="tab" id="tab-fakulteler" aria-controls="fakulteler" aria-selected="false" tabindex="-1">Fakülteler</button>
   </nav>
 
   <main>
 
-    <section id="ingilizce">
+    <section id="ingilizce" role="tabpanel" aria-labelledby="tab-ingilizce">
       <h2>İngilizce</h2>
       <p>YDS, YÖKDİL ve genel İngilizce çalışmaları için kaynaklar.</p>
       <div class="grid">
@@ -142,7 +150,7 @@
       </div>
     </section>
 
-    <section id="ydus">
+    <section id="ydus" role="tabpanel" aria-labelledby="tab-ydus" hidden>
       <h2>YDUS</h2>
       <p>Yan Dal Uzmanlık Eğitimi Giriş Sınavı bağlantıları.</p>
       <div class="grid">
@@ -165,7 +173,7 @@
       </div>
     </section>
 
-    <section id="tus">
+    <section id="tus" role="tabpanel" aria-labelledby="tab-tus" hidden>
       <h2>TUS</h2>
       <p>Tıpta Uzmanlık Eğitimi Giriş Sınavı bağlantıları.</p>
       <div class="grid">
@@ -188,7 +196,7 @@
       </div>
     </section>
 
-    <section id="fakulteler">
+    <section id="fakulteler" role="tabpanel" aria-labelledby="tab-fakulteler" hidden>
       <h2>Tıp Fakülteleri</h2>
       <p>Türkiye'deki başlıca tıp fakülteleri ve tercih kaynakları.</p>
       <div class="grid">
@@ -251,6 +259,31 @@
 
   <script>
     document.getElementById("yil").textContent = new Date().getFullYear();
+
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+
+    function openTab(tab, updateHash) {
+      tabs.forEach(t => {
+        const selected = t === tab;
+        t.setAttribute("aria-selected", selected);
+        t.tabIndex = selected ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !selected;
+      });
+      if (updateHash) history.replaceState(null, "", "#" + tab.getAttribute("aria-controls"));
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => openTab(tab, true));
+      tab.addEventListener("keydown", e => {
+        let next = null;
+        if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+        if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (next) { next.focus(); openTab(next, true); }
+      });
+    });
+
+    const fromHash = tabs.find(t => "#" + t.getAttribute("aria-controls") === location.hash);
+    if (fromHash) openTab(fromHash, false);
   </script>
 </body>
 </html>
