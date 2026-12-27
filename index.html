@@ -98,10 +98,43 @@
     }
     .grup {
       color: var(--brand);
-      margin: 28px 0 10px;
+      font-weight: 700;
       font-size: 1.15rem;
     }
     .card.fakulte { border-top: 3px solid var(--brand); }
+    .grup-kutu {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 12px 0;
+      padding: 0 14px;
+    }
+    .grup-kutu > summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 14px 0;
+      margin: 0;
+    }
+    .grup-kutu > summary::-webkit-details-marker { display: none; }
+    .grup-kutu > summary::before { content: "▸ "; color: var(--accent); }
+    .grup-kutu[open] > summary::before { content: "▾ "; }
+    .grup-kutu[open] { padding-bottom: 14px; }
+    .grup-kutu .card { background: var(--bg); }
+    .grup-araclari { display: flex; gap: 8px; margin: 16px 0 4px; }
+    .grup-araclari button {
+      font: inherit;
+      font-size: .9rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--brand);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+    }
+    .bolum { margin-top: 8px; font-size: .9rem; }
+    .bolum summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+    .bolum ul { margin: 6px 0 0; padding-left: 18px; color: var(--text); }
+    .bolum li { margin: 2px 0; }
     .card strong { display: block; color: var(--brand); margin-bottom: 4px; }
     .card span { font-size: .9rem; color: var(--muted); }
     footer {
@@ -216,296 +249,1225 @@
         </a>
       </div>
 
-      <h3 class="grup">1. Sağlık Bilimleri ve Yaşam Bilimleri</h3>
-      <div class="grid">
+      <div class="grup-araclari">
+        <button type="button" id="hepsini-ac">Tümünü aç</button>
+        <button type="button" id="hepsini-kapat">Tümünü kapat</button>
+      </div>
+      <details class="grup-kutu">
+        <summary class="grup">1. Sağlık Bilimleri ve Yaşam Bilimleri</summary>
+        <div class="grid">
         <div class="card fakulte">
           <strong>Tıp Fakültesi</strong>
           <span>İngilizce / Türkçe</span>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>Tıp (Türkçe)</li>
+              <li>Tıp (İngilizce)</li>
+              <li>Temel Tıp Bilimleri</li>
+              <li>Dahili Tıp Bilimleri</li>
+              <li>Cerrahi Tıp Bilimleri</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Diş Hekimliği Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (4)</summary>
+            <ul>
+              <li>Diş Hekimliği (Türkçe)</li>
+              <li>Diş Hekimliği (İngilizce)</li>
+              <li>Temel Bilimler</li>
+              <li>Klinik Bilimler</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Eczacılık Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>Eczacılık (Türkçe)</li>
+              <li>Eczacılık (İngilizce)</li>
+              <li>Eczacılık Meslek Bilimleri</li>
+              <li>Eczacılık Teknolojisi</li>
+              <li>Temel Eczacılık Bilimleri</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Veteriner Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (6)</summary>
+            <ul>
+              <li>Veteriner Hekimliği</li>
+              <li>Temel Bilimler</li>
+              <li>Klinik Öncesi Bilimler</li>
+              <li>Klinik Bilimler</li>
+              <li>Hayvan Besleme ve Zootekni</li>
+              <li>Besin Hijyeni ve Teknolojisi</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Sağlık Bilimleri Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (14)</summary>
+            <ul>
+              <li>Hemşirelik</li>
+              <li>Ebelik</li>
+              <li>Fizyoterapi ve Rehabilitasyon</li>
+              <li>Beslenme ve Diyetetik</li>
+              <li>Sağlık Yönetimi</li>
+              <li>Sosyal Hizmet</li>
+              <li>Ergoterapi</li>
+              <li>Odyoloji</li>
+              <li>Dil ve Konuşma Terapisi</li>
+              <li>Çocuk Gelişimi</li>
+              <li>Gerontoloji</li>
+              <li>Acil Yardım ve Afet Yönetimi</li>
+              <li>Ortez ve Protez</li>
+              <li>Perfüzyon</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Hemşirelik Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (9)</summary>
+            <ul>
+              <li>Hemşirelik</li>
+              <li>Hemşirelik (İngilizce)</li>
+              <li>Temel Hemşirelik</li>
+              <li>İç Hastalıkları Hemşireliği</li>
+              <li>Cerrahi Hastalıklar Hemşireliği</li>
+              <li>Doğum ve Kadın Hastalıkları Hemşireliği</li>
+              <li>Çocuk Sağlığı Hemşireliği</li>
+              <li>Halk Sağlığı Hemşireliği</li>
+              <li>Ruh Sağlığı Hemşireliği</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Fizik Tedavi ve Rehabilitasyon Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (7)</summary>
+            <ul>
+              <li>Fizyoterapi ve Rehabilitasyon</li>
+              <li>Ergoterapi</li>
+              <li>Ortez ve Protez</li>
+              <li>Kardiyopulmoner Fizyoterapi</li>
+              <li>Nörolojik Fizyoterapi</li>
+              <li>Ortopedik Fizyoterapi</li>
+              <li>Sporcu Sağlığı Fizyoterapisi</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Beslenme ve Diyetetik Fakültesi</strong>
           <span>Bazı vakıf üniversitelerinde bağımsız</span>
+          <details class="bolum">
+            <summary>Bölümler (4)</summary>
+            <ul>
+              <li>Beslenme ve Diyetetik</li>
+              <li>Klinik Beslenme</li>
+              <li>Toplum Beslenmesi</li>
+              <li>Besin Bilimi</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Odyoloji / Dil ve Konuşma Terapisi Fakültesi</strong>
           <span>Nadir, bağımsız yapılanmalar</span>
+          <details class="bolum">
+            <summary>Bölümler (2)</summary>
+            <ul>
+              <li>Odyoloji</li>
+              <li>Dil ve Konuşma Terapisi</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Acil Yardım ve Afet Yönetimi Fakültesi</strong>
           <span>Uygulamalı/tematik</span>
+          <details class="bolum">
+            <summary>Bölümler (3)</summary>
+            <ul>
+              <li>Acil Yardım ve Afet Yönetimi</li>
+              <li>Afet Yönetimi</li>
+              <li>Acil Sağlık Hizmetleri</li>
+            </ul>
+          </details>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <h3 class="grup">2. Mühendislik, Teknoloji ve Bilişim</h3>
-      <div class="grid">
+      <details class="grup-kutu">
+        <summary class="grup">2. Mühendislik, Teknoloji ve Bilişim</summary>
+        <div class="grid">
         <div class="card fakulte">
           <strong>Mühendislik Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (15)</summary>
+            <ul>
+              <li>Bilgisayar Mühendisliği</li>
+              <li>Elektrik-Elektronik Mühendisliği</li>
+              <li>Makine Mühendisliği</li>
+              <li>İnşaat Mühendisliği</li>
+              <li>Endüstri Mühendisliği</li>
+              <li>Kimya Mühendisliği</li>
+              <li>Çevre Mühendisliği</li>
+              <li>Gıda Mühendisliği</li>
+              <li>Jeoloji Mühendisliği</li>
+              <li>Harita Mühendisliği</li>
+              <li>Metalurji ve Malzeme Mühendisliği</li>
+              <li>Biyomedikal Mühendisliği</li>
+              <li>Yazılım Mühendisliği</li>
+              <li>Mekatronik Mühendisliği</li>
+              <li>Elektrik Mühendisliği</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Mühendislik ve Doğa Bilimleri Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (9)</summary>
+            <ul>
+              <li>Bilgisayar Mühendisliği</li>
+              <li>Elektrik-Elektronik Mühendisliği</li>
+              <li>Makine Mühendisliği</li>
+              <li>Endüstri Mühendisliği</li>
+              <li>Biyomühendislik</li>
+              <li>Moleküler Biyoloji ve Genetik</li>
+              <li>Matematik</li>
+              <li>Fizik</li>
+              <li>Kimya</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Mühendislik ve Mimarlık Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (9)</summary>
+            <ul>
+              <li>Mimarlık</li>
+              <li>İç Mimarlık</li>
+              <li>Şehir ve Bölge Planlama</li>
+              <li>Peyzaj Mimarlığı</li>
+              <li>Bilgisayar Mühendisliği</li>
+              <li>İnşaat Mühendisliği</li>
+              <li>Makine Mühendisliği</li>
+              <li>Elektrik-Elektronik Mühendisliği</li>
+              <li>Endüstri Mühendisliği</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Bilgisayar ve Bilişim Bilimleri Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (7)</summary>
+            <ul>
+              <li>Bilgisayar Mühendisliği</li>
+              <li>Yazılım Mühendisliği</li>
+              <li>Bilişim Sistemleri Mühendisliği</li>
+              <li>Yönetim Bilişim Sistemleri</li>
+              <li>Bilgisayar Bilimleri</li>
+              <li>Siber Güvenlik</li>
+              <li>Yapay Zeka Mühendisliği</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Yapay Zeka ve Veri Mühendisliği / Bilişim Teknolojileri Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (6)</summary>
+            <ul>
+              <li>Yapay Zeka ve Veri Mühendisliği</li>
+              <li>Yapay Zeka Mühendisliği</li>
+              <li>Veri Bilimi ve Analitiği</li>
+              <li>Bilişim Sistemleri ve Teknolojileri</li>
+              <li>Siber Güvenlik</li>
+              <li>Yazılım Mühendisliği</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Elektrik-Elektronik Fakültesi</strong>
           <span>İTÜ gibi teknik üniversitelerde</span>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>Elektrik Mühendisliği</li>
+              <li>Elektronik ve Haberleşme Mühendisliği</li>
+              <li>Kontrol ve Otomasyon Mühendisliği</li>
+              <li>Bilgisayar Mühendisliği</li>
+              <li>Biyomedikal Mühendisliği</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>İnşaat Fakültesi</strong>
           <span>İTÜ, YTÜ gibi teknik üniversitelerde</span>
+          <details class="bolum">
+            <summary>Bölümler (3)</summary>
+            <ul>
+              <li>İnşaat Mühendisliği</li>
+              <li>Harita Mühendisliği (Geomatik)</li>
+              <li>Çevre Mühendisliği</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Makine Fakültesi</strong>
           <span>İTÜ, YTÜ gibi teknik üniversitelerde</span>
+          <details class="bolum">
+            <summary>Bölümler (4)</summary>
+            <ul>
+              <li>Makine Mühendisliği</li>
+              <li>İmalat Mühendisliği</li>
+              <li>Mekatronik Mühendisliği</li>
+              <li>Otomotiv Mühendisliği</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Kimya-Metalurji Fakültesi</strong>
           <span>İTÜ, YTÜ gibi teknik üniversitelerde</span>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>Kimya Mühendisliği</li>
+              <li>Metalurji ve Malzeme Mühendisliği</li>
+              <li>Gıda Mühendisliği</li>
+              <li>Biyomühendislik</li>
+              <li>Matematik Mühendisliği</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Maden Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>Maden Mühendisliği</li>
+              <li>Cevher Hazırlama Mühendisliği</li>
+              <li>Jeoloji Mühendisliği</li>
+              <li>Jeofizik Mühendisliği</li>
+              <li>Petrol ve Doğal Gaz Mühendisliği</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Tekstil Teknolojileri ve Tasarımı Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (4)</summary>
+            <ul>
+              <li>Tekstil Mühendisliği</li>
+              <li>Tekstil ve Moda Tasarımı</li>
+              <li>Moda Tasarımı</li>
+              <li>Tekstil Tasarımı</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Teknoloji Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (11)</summary>
+            <ul>
+              <li>Bilgisayar Mühendisliği</li>
+              <li>Elektrik-Elektronik Mühendisliği</li>
+              <li>Makine Mühendisliği</li>
+              <li>Mekatronik Mühendisliği</li>
+              <li>Otomotiv Mühendisliği</li>
+              <li>İmalat Mühendisliği</li>
+              <li>Enerji Sistemleri Mühendisliği</li>
+              <li>İnşaat Mühendisliği</li>
+              <li>Metalurji ve Malzeme Mühendisliği</li>
+              <li>Yazılım Mühendisliği</li>
+              <li>Biyomedikal Mühendisliği</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Havacılık ve Uzay Bilimleri Fakültesi / Uçak ve Uzay Bilimleri Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (9)</summary>
+            <ul>
+              <li>Uçak Mühendisliği</li>
+              <li>Uzay Mühendisliği</li>
+              <li>Havacılık ve Uzay Mühendisliği</li>
+              <li>Pilotaj</li>
+              <li>Hava Trafik Kontrolü</li>
+              <li>Uçak Gövde-Motor Bakım</li>
+              <li>Uçak Elektrik-Elektronik</li>
+              <li>Havacılık Yönetimi</li>
+              <li>Meteoroloji Mühendisliği</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Gemi İnşaatı ve Deniz Bilimleri Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (4)</summary>
+            <ul>
+              <li>Gemi İnşaatı ve Gemi Makineleri Mühendisliği</li>
+              <li>Gemi ve Deniz Teknolojisi Mühendisliği</li>
+              <li>Deniz Ulaştırma İşletme Mühendisliği</li>
+              <li>Gemi Makineleri İşletme Mühendisliği</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Enerji Sistemleri Mühendisliği / Yenilenebilir Enerji Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>Enerji Sistemleri Mühendisliği</li>
+              <li>Yenilenebilir Enerji Kaynakları</li>
+              <li>Nükleer Enerji Mühendisliği</li>
+              <li>Elektrik Mühendisliği</li>
+              <li>Enerji Yönetimi</li>
+            </ul>
+          </details>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <h3 class="grup">3. Fen ve Doğa Bilimleri</h3>
-      <div class="grid">
+      <details class="grup-kutu">
+        <summary class="grup">3. Fen ve Doğa Bilimleri</summary>
+        <div class="grid">
         <div class="card fakulte">
           <strong>Fen Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (10)</summary>
+            <ul>
+              <li>Matematik</li>
+              <li>Fizik</li>
+              <li>Kimya</li>
+              <li>Biyoloji</li>
+              <li>İstatistik</li>
+              <li>Moleküler Biyoloji ve Genetik</li>
+              <li>Astronomi ve Uzay Bilimleri</li>
+              <li>Aktüerya Bilimleri</li>
+              <li>Biyokimya</li>
+              <li>Biyoteknoloji</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Fen-Edebiyat Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (16)</summary>
+            <ul>
+              <li>Matematik</li>
+              <li>Fizik</li>
+              <li>Kimya</li>
+              <li>Biyoloji</li>
+              <li>İstatistik</li>
+              <li>Moleküler Biyoloji ve Genetik</li>
+              <li>Türk Dili ve Edebiyatı</li>
+              <li>Tarih</li>
+              <li>Coğrafya</li>
+              <li>Psikoloji</li>
+              <li>Sosyoloji</li>
+              <li>Felsefe</li>
+              <li>Arkeoloji</li>
+              <li>Sanat Tarihi</li>
+              <li>İngiliz Dili ve Edebiyatı</li>
+              <li>Mütercim-Tercümanlık</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Doğa Bilimleri, Mimarlık ve Mühendislik Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (8)</summary>
+            <ul>
+              <li>Mimarlık</li>
+              <li>Bilgisayar Mühendisliği</li>
+              <li>Elektrik-Elektronik Mühendisliği</li>
+              <li>İnşaat Mühendisliği</li>
+              <li>Makine Mühendisliği</li>
+              <li>Biyomühendislik</li>
+              <li>Matematik</li>
+              <li>Fizik</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Yaşam ve Doğa Bilimleri Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (6)</summary>
+            <ul>
+              <li>Moleküler Biyoloji ve Genetik</li>
+              <li>Biyomühendislik</li>
+              <li>Biyoloji</li>
+              <li>Biyoteknoloji</li>
+              <li>Biyokimya</li>
+              <li>Kimya</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Çevre ve İklim Bilimleri Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>Çevre Mühendisliği</li>
+              <li>İklim Bilimi ve Meteoroloji Mühendisliği</li>
+              <li>Çevre Bilimleri</li>
+              <li>Atmosfer Bilimleri</li>
+              <li>Su Kaynakları Yönetimi</li>
+            </ul>
+          </details>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <h3 class="grup">4. İktisadi, İdari ve Yönetim Bilimleri</h3>
-      <div class="grid">
+      <details class="grup-kutu">
+        <summary class="grup">4. İktisadi, İdari ve Yönetim Bilimleri</summary>
+        <div class="grid">
         <div class="card fakulte">
           <strong>İktisadi ve İdari Bilimler Fakültesi</strong>
           <span>İİBF</span>
+          <details class="bolum">
+            <summary>Bölümler (12)</summary>
+            <ul>
+              <li>İktisat</li>
+              <li>İşletme</li>
+              <li>Kamu Yönetimi</li>
+              <li>Siyaset Bilimi ve Kamu Yönetimi</li>
+              <li>Uluslararası İlişkiler</li>
+              <li>Maliye</li>
+              <li>Çalışma Ekonomisi ve Endüstri İlişkileri</li>
+              <li>Ekonometri</li>
+              <li>Uluslararası Ticaret ve Lojistik</li>
+              <li>Yönetim Bilişim Sistemleri</li>
+              <li>Sağlık Yönetimi</li>
+              <li>Bankacılık ve Finans</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>İktisat Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (6)</summary>
+            <ul>
+              <li>İktisat</li>
+              <li>Maliye</li>
+              <li>Ekonometri</li>
+              <li>Çalışma Ekonomisi ve Endüstri İlişkileri</li>
+              <li>İktisat Tarihi</li>
+              <li>İktisat (İngilizce)</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>İşletme Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (7)</summary>
+            <ul>
+              <li>İşletme</li>
+              <li>İşletme (İngilizce)</li>
+              <li>Yönetim Bilişim Sistemleri</li>
+              <li>Uluslararası Ticaret ve İşletmecilik</li>
+              <li>Muhasebe ve Finans Yönetimi</li>
+              <li>Pazarlama</li>
+              <li>İnsan Kaynakları Yönetimi</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Siyasal Bilgiler Fakültesi</strong>
           <span>Mülkiye vb.</span>
+          <details class="bolum">
+            <summary>Bölümler (7)</summary>
+            <ul>
+              <li>Siyaset Bilimi ve Kamu Yönetimi</li>
+              <li>Uluslararası İlişkiler</li>
+              <li>İktisat</li>
+              <li>Maliye</li>
+              <li>İşletme</li>
+              <li>Çalışma Ekonomisi ve Endüstri İlişkileri</li>
+              <li>Sosyal Hizmet</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>İktisadi, İdari ve Sosyal Bilimler Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (7)</summary>
+            <ul>
+              <li>İktisat</li>
+              <li>İşletme</li>
+              <li>Siyaset Bilimi ve Kamu Yönetimi</li>
+              <li>Uluslararası İlişkiler</li>
+              <li>Psikoloji</li>
+              <li>Sosyoloji</li>
+              <li>Yönetim Bilişim Sistemleri</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Ticari Bilimler Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>İşletme</li>
+              <li>Uluslararası Ticaret ve Finansman</li>
+              <li>Bankacılık ve Finans</li>
+              <li>Muhasebe ve Finans Yönetimi</li>
+              <li>Lojistik Yönetimi</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Finans ve Bankacılık / Uluslararası Ticaret Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>Bankacılık ve Finans</li>
+              <li>Uluslararası Ticaret ve Finansman</li>
+              <li>Uluslararası Finans</li>
+              <li>Sigortacılık ve Risk Yönetimi</li>
+              <li>Muhasebe ve Finans Yönetimi</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Lojistik / Ulaştırma ve Lojistik Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>Lojistik Yönetimi</li>
+              <li>Ulaştırma ve Lojistik</li>
+              <li>Uluslararası Ticaret ve Lojistik</li>
+              <li>Raylı Sistemler Yönetimi</li>
+              <li>Havacılık Yönetimi</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Turizm Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (6)</summary>
+            <ul>
+              <li>Turizm İşletmeciliği</li>
+              <li>Turizm Rehberliği</li>
+              <li>Gastronomi ve Mutfak Sanatları</li>
+              <li>Rekreasyon Yönetimi</li>
+              <li>Konaklama İşletmeciliği</li>
+              <li>Seyahat İşletmeciliği</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>İşletme ve Yönetim Bilimleri Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>İşletme</li>
+              <li>Yönetim Bilişim Sistemleri</li>
+              <li>İnsan Kaynakları Yönetimi</li>
+              <li>Uluslararası Ticaret</li>
+              <li>Ekonomi ve Finans</li>
+            </ul>
+          </details>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <h3 class="grup">5. Sosyal, Beşeri ve Dil Bilimleri</h3>
-      <div class="grid">
+      <details class="grup-kutu">
+        <summary class="grup">5. Sosyal, Beşeri ve Dil Bilimleri</summary>
+        <div class="grid">
         <div class="card fakulte">
           <strong>Edebiyat Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (14)</summary>
+            <ul>
+              <li>Türk Dili ve Edebiyatı</li>
+              <li>Tarih</li>
+              <li>Coğrafya</li>
+              <li>Felsefe</li>
+              <li>Psikoloji</li>
+              <li>Sosyoloji</li>
+              <li>Arkeoloji</li>
+              <li>Sanat Tarihi</li>
+              <li>İngiliz Dili ve Edebiyatı</li>
+              <li>Amerikan Kültürü ve Edebiyatı</li>
+              <li>Alman Dili ve Edebiyatı</li>
+              <li>Fransız Dili ve Edebiyatı</li>
+              <li>Mütercim-Tercümanlık</li>
+              <li>Bilgi ve Belge Yönetimi</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>İnsan ve Toplum Bilimleri Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (8)</summary>
+            <ul>
+              <li>Psikoloji</li>
+              <li>Sosyoloji</li>
+              <li>Tarih</li>
+              <li>Felsefe</li>
+              <li>Türk Dili ve Edebiyatı</li>
+              <li>Antropoloji</li>
+              <li>İngiliz Dili ve Edebiyatı</li>
+              <li>Mütercim-Tercümanlık</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Dil ve Tarih-Coğrafya Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (16)</summary>
+            <ul>
+              <li>Türk Dili ve Edebiyatı</li>
+              <li>Tarih</li>
+              <li>Coğrafya</li>
+              <li>Arkeoloji</li>
+              <li>Antropoloji</li>
+              <li>Sanat Tarihi</li>
+              <li>Felsefe</li>
+              <li>Psikoloji</li>
+              <li>Sosyoloji</li>
+              <li>Dilbilim</li>
+              <li>Bilgi ve Belge Yönetimi</li>
+              <li>Batı Dilleri ve Edebiyatları</li>
+              <li>Doğu Dilleri ve Edebiyatları</li>
+              <li>Sinoloji</li>
+              <li>Japonya Dili ve Edebiyatı</li>
+              <li>Hungaroloji</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Sosyal ve Beşeri Bilimler Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (7)</summary>
+            <ul>
+              <li>Psikoloji</li>
+              <li>Sosyoloji</li>
+              <li>Tarih</li>
+              <li>Felsefe</li>
+              <li>Türk Dili ve Edebiyatı</li>
+              <li>Coğrafya</li>
+              <li>Antropoloji</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Yabancı Diller Fakültesi</strong>
           <span>Mütercim-Tercümanlık ve dil bölümlerini barındıran</span>
+          <details class="bolum">
+            <summary>Bölümler (7)</summary>
+            <ul>
+              <li>İngiliz Dili ve Edebiyatı</li>
+              <li>Mütercim-Tercümanlık (İngilizce)</li>
+              <li>Mütercim-Tercümanlık (Almanca)</li>
+              <li>Mütercim-Tercümanlık (Fransızca)</li>
+              <li>Mütercim-Tercümanlık (Arapça)</li>
+              <li>İngilizce Mütercim ve Tercümanlık</li>
+              <li>Dilbilim</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>İletişim Fakültesi</strong>
           <span>Radyo-TV, Gazetecilik, Halkla İlişkiler, Yeni Medya</span>
+          <details class="bolum">
+            <summary>Bölümler (7)</summary>
+            <ul>
+              <li>Gazetecilik</li>
+              <li>Radyo, Televizyon ve Sinema</li>
+              <li>Halkla İlişkiler ve Tanıtım</li>
+              <li>Halkla İlişkiler ve Reklamcılık</li>
+              <li>Yeni Medya ve İletişim</li>
+              <li>Görsel İletişim Tasarımı</li>
+              <li>Reklamcılık</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Hukuk Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (3)</summary>
+            <ul>
+              <li>Hukuk</li>
+              <li>Kamu Hukuku</li>
+              <li>Özel Hukuk</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>İlahiyat Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>İlahiyat</li>
+              <li>Felsefe ve Din Bilimleri</li>
+              <li>Temel İslam Bilimleri</li>
+              <li>İslam Tarihi ve Sanatları</li>
+              <li>Din Kültürü ve Ahlak Bilgisi Öğretmenliği</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>İslami İlimler Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (4)</summary>
+            <ul>
+              <li>İslami İlimler</li>
+              <li>Temel İslam Bilimleri</li>
+              <li>Felsefe ve Din Bilimleri</li>
+              <li>İslam Tarihi ve Sanatları</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Uluslararası İlişkiler ve Küresel Çalışmalar Fakültesi</strong>
           <span>Tematik</span>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>Uluslararası İlişkiler</li>
+              <li>Küresel Çalışmalar</li>
+              <li>Siyaset Bilimi</li>
+              <li>Avrupa Birliği İlişkileri</li>
+              <li>Bölge Çalışmaları</li>
+            </ul>
+          </details>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <h3 class="grup">6. Eğitim Bilimleri</h3>
-      <div class="grid">
+      <details class="grup-kutu">
+        <summary class="grup">6. Eğitim Bilimleri</summary>
+        <div class="grid">
         <div class="card fakulte">
           <strong>Eğitim Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (22)</summary>
+            <ul>
+              <li>Sınıf Öğretmenliği</li>
+              <li>Okul Öncesi Öğretmenliği</li>
+              <li>Türkçe Öğretmenliği</li>
+              <li>İlköğretim Matematik Öğretmenliği</li>
+              <li>Fen Bilgisi Öğretmenliği</li>
+              <li>Sosyal Bilgiler Öğretmenliği</li>
+              <li>İngilizce Öğretmenliği</li>
+              <li>Almanca Öğretmenliği</li>
+              <li>Rehberlik ve Psikolojik Danışmanlık</li>
+              <li>Özel Eğitim Öğretmenliği</li>
+              <li>Bilgisayar ve Öğretim Teknolojileri Öğretmenliği</li>
+              <li>Müzik Öğretmenliği</li>
+              <li>Resim-İş Öğretmenliği</li>
+              <li>Beden Eğitimi ve Spor Öğretmenliği</li>
+              <li>Din Kültürü ve Ahlak Bilgisi Öğretmenliği</li>
+              <li>Matematik Öğretmenliği</li>
+              <li>Fizik Öğretmenliği</li>
+              <li>Kimya Öğretmenliği</li>
+              <li>Biyoloji Öğretmenliği</li>
+              <li>Tarih Öğretmenliği</li>
+              <li>Coğrafya Öğretmenliği</li>
+              <li>Türk Dili ve Edebiyatı Öğretmenliği</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Atatürk Eğitim Fakültesi / Hasan Ali Yücel Eğitim Fakültesi</strong>
           <span>Özel adlandırılmış köklü fakülteler</span>
+          <details class="bolum">
+            <summary>Bölümler (10)</summary>
+            <ul>
+              <li>Sınıf Öğretmenliği</li>
+              <li>Okul Öncesi Öğretmenliği</li>
+              <li>Türkçe Öğretmenliği</li>
+              <li>Matematik Öğretmenliği</li>
+              <li>Fen Bilgisi Öğretmenliği</li>
+              <li>İngilizce Öğretmenliği</li>
+              <li>Rehberlik ve Psikolojik Danışmanlık</li>
+              <li>Özel Eğitim Öğretmenliği</li>
+              <li>Tarih Öğretmenliği</li>
+              <li>Türk Dili ve Edebiyatı Öğretmenliği</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Teknik Eğitim Fakültesi</strong>
           <span>Dönüşüm süreciyle yerini Teknoloji Fakültelerine bırakan eski yapı</span>
+          <details class="bolum">
+            <summary>Bölümler (7)</summary>
+            <ul>
+              <li>Elektrik Eğitimi</li>
+              <li>Elektronik ve Bilgisayar Eğitimi</li>
+              <li>Makine Eğitimi</li>
+              <li>Yapı Eğitimi</li>
+              <li>Otomotiv Eğitimi</li>
+              <li>Metal Eğitimi</li>
+              <li>Tesisat Eğitimi</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Mesleki Eğitim Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>Çocuk Gelişimi ve Eğitimi</li>
+              <li>Aile ve Tüketici Bilimleri</li>
+              <li>Giyim Endüstrisi ve Giyim Sanatları Eğitimi</li>
+              <li>El Sanatları Eğitimi</li>
+              <li>Yiyecek İçecek Eğitimi</li>
+            </ul>
+          </details>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <h3 class="grup">7. Mimarlık, Sanat ve Tasarım</h3>
-      <div class="grid">
+      <details class="grup-kutu">
+        <summary class="grup">7. Mimarlık, Sanat ve Tasarım</summary>
+        <div class="grid">
         <div class="card fakulte">
           <strong>Mimarlık Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>Mimarlık</li>
+              <li>İç Mimarlık</li>
+              <li>Şehir ve Bölge Planlama</li>
+              <li>Peyzaj Mimarlığı</li>
+              <li>Endüstriyel Tasarım</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Güzel Sanatlar Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (11)</summary>
+            <ul>
+              <li>Resim</li>
+              <li>Heykel</li>
+              <li>Grafik Tasarımı</li>
+              <li>Seramik ve Cam</li>
+              <li>Geleneksel Türk Sanatları</li>
+              <li>Müzik</li>
+              <li>Sahne Sanatları</li>
+              <li>Fotoğraf</li>
+              <li>Tekstil ve Moda Tasarımı</li>
+              <li>İç Mimarlık ve Çevre Tasarımı</li>
+              <li>Sinema ve Televizyon</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Sanat ve Tasarım Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (7)</summary>
+            <ul>
+              <li>Grafik Tasarımı</li>
+              <li>Görsel İletişim Tasarımı</li>
+              <li>Endüstriyel Tasarım</li>
+              <li>İç Mimarlık</li>
+              <li>Moda ve Tekstil Tasarımı</li>
+              <li>Resim</li>
+              <li>Dijital Oyun Tasarımı</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Güzel Sanatlar, Tasarım ve Mimarlık Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (8)</summary>
+            <ul>
+              <li>Mimarlık</li>
+              <li>İç Mimarlık ve Çevre Tasarımı</li>
+              <li>Endüstriyel Tasarım</li>
+              <li>Grafik Tasarımı</li>
+              <li>Peyzaj Mimarlığı</li>
+              <li>Resim</li>
+              <li>Moda ve Tekstil Tasarımı</li>
+              <li>Görsel İletişim Tasarımı</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Sahne Sanatları / Performans Sanatları Fakültesi</strong>
           <span>Konservatuvar dışı fakülte yapılanmaları</span>
+          <details class="bolum">
+            <summary>Bölümler (7)</summary>
+            <ul>
+              <li>Oyunculuk</li>
+              <li>Tiyatro</li>
+              <li>Dans</li>
+              <li>Müzikal Tiyatro</li>
+              <li>Opera</li>
+              <li>Sahne Tasarımı</li>
+              <li>Dramatik Yazarlık</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Moda ve Tekstil Tasarımı Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (4)</summary>
+            <ul>
+              <li>Moda Tasarımı</li>
+              <li>Tekstil ve Moda Tasarımı</li>
+              <li>Moda Yönetimi</li>
+              <li>Aksesuar Tasarımı</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Dijital Oyun ve Medya Tasarımı Fakültesi</strong>
           <span>Nadir/yeni nesil</span>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>Dijital Oyun Tasarımı</li>
+              <li>Animasyon</li>
+              <li>Dijital Medya Tasarımı</li>
+              <li>Görsel Efekt ve Sanat</li>
+              <li>Yeni Medya</li>
+            </ul>
+          </details>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <h3 class="grup">8. Tarım, Orman, Gıda ve Denizcilik</h3>
-      <div class="grid">
+      <details class="grup-kutu">
+        <summary class="grup">8. Tarım, Orman, Gıda ve Denizcilik</summary>
+        <div class="grid">
         <div class="card fakulte">
           <strong>Ziraat Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (12)</summary>
+            <ul>
+              <li>Tarla Bitkileri</li>
+              <li>Bahçe Bitkileri</li>
+              <li>Bitki Koruma</li>
+              <li>Toprak Bilimi ve Bitki Besleme</li>
+              <li>Zootekni</li>
+              <li>Tarım Ekonomisi</li>
+              <li>Tarım Makineleri ve Teknolojileri Mühendisliği</li>
+              <li>Tarımsal Yapılar ve Sulama</li>
+              <li>Peyzaj Mimarlığı</li>
+              <li>Gıda Mühendisliği</li>
+              <li>Tarımsal Biyoteknoloji</li>
+              <li>Süt Teknolojisi</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Tarım Bilimleri ve Teknolojileri Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (6)</summary>
+            <ul>
+              <li>Bitkisel Üretim ve Teknolojileri</li>
+              <li>Hayvansal Üretim ve Teknolojileri</li>
+              <li>Tarımsal Genetik Mühendisliği</li>
+              <li>Bitki Koruma</li>
+              <li>Biyosistem Mühendisliği</li>
+              <li>Tarım Ekonomisi</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Orman Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>Orman Mühendisliği</li>
+              <li>Orman Endüstrisi Mühendisliği</li>
+              <li>Peyzaj Mimarlığı</li>
+              <li>Ağaç İşleri Endüstri Mühendisliği</li>
+              <li>Yaban Hayatı Ekolojisi ve Yönetimi</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Su Ürünleri Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (4)</summary>
+            <ul>
+              <li>Su Ürünleri Mühendisliği</li>
+              <li>Su Ürünleri Yetiştiriciliği</li>
+              <li>Avlama ve İşleme Teknolojisi</li>
+              <li>Temel Bilimler</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Denizcilik Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (4)</summary>
+            <ul>
+              <li>Deniz Ulaştırma İşletme Mühendisliği</li>
+              <li>Gemi Makineleri İşletme Mühendisliği</li>
+              <li>Denizcilik İşletmeleri Yönetimi</li>
+              <li>Gemi İnşaatı ve Gemi Makineleri Mühendisliği</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Deniz Bilimleri Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>Deniz Bilimleri</li>
+              <li>Deniz Biyolojisi</li>
+              <li>Fiziksel Oşinografi</li>
+              <li>Deniz Jeolojisi ve Jeofiziği</li>
+              <li>Deniz Kimyası</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Deniz Bilimleri ve Teknolojisi Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>Deniz Ulaştırma İşletme Mühendisliği</li>
+              <li>Gemi Makineleri İşletme Mühendisliği</li>
+              <li>Deniz Teknolojisi Mühendisliği</li>
+              <li>Deniz Bilimleri</li>
+              <li>Denizcilik İşletmeleri Yönetimi</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Gıda ve Tarım Fakültesi</strong>
           <span>Tematik üniversitelerde</span>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>Gıda Mühendisliği</li>
+              <li>Beslenme ve Diyetetik</li>
+              <li>Tarımsal Biyoteknoloji</li>
+              <li>Bitkisel Üretim</li>
+              <li>Hayvansal Üretim</li>
+            </ul>
+          </details>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <h3 class="grup">9. Spor Bilimleri</h3>
-      <div class="grid">
+      <details class="grup-kutu">
+        <summary class="grup">9. Spor Bilimleri</summary>
+        <div class="grid">
         <div class="card fakulte">
           <strong>Spor Bilimleri Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (5)</summary>
+            <ul>
+              <li>Beden Eğitimi ve Spor Öğretmenliği</li>
+              <li>Antrenörlük Eğitimi</li>
+              <li>Spor Yöneticiliği</li>
+              <li>Rekreasyon</li>
+              <li>Egzersiz ve Spor Bilimleri</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Beden Eğitimi ve Spor Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (4)</summary>
+            <ul>
+              <li>Beden Eğitimi ve Spor Öğretmenliği</li>
+              <li>Antrenörlük Eğitimi</li>
+              <li>Spor Yöneticiliği</li>
+              <li>Rekreasyon</li>
+            </ul>
+          </details>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <h3 class="grup">10. Uygulamalı, Açık ve Özel Yapılı Fakülteler</h3>
-      <div class="grid">
+      <details class="grup-kutu">
+        <summary class="grup">10. Uygulamalı, Açık ve Özel Yapılı Fakülteler</summary>
+        <div class="grid">
         <div class="card fakulte">
           <strong>Uygulamalı Bilimler Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (9)</summary>
+            <ul>
+              <li>Bankacılık ve Finans</li>
+              <li>Muhasebe ve Finans Yönetimi</li>
+              <li>Uluslararası Ticaret ve Lojistik</li>
+              <li>Gayrimenkul ve Varlık Değerleme</li>
+              <li>Yönetim Bilişim Sistemleri</li>
+              <li>Turizm İşletmeciliği</li>
+              <li>Gastronomi ve Mutfak Sanatları</li>
+              <li>Havacılık Yönetimi</li>
+              <li>Sigortacılık ve Risk Yönetimi</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Açıköğretim Fakültesi</strong>
           <span>Anadolu, Atatürk, İstanbul Üni. AUZEF</span>
+          <details class="bolum">
+            <summary>Bölümler (2)</summary>
+            <ul>
+              <li>Önlisans programları (Adalet, Çocuk Gelişimi, Bankacılık ve Sigortacılık, İlahiyat vb.)</li>
+              <li>Lisans programları (İşletme, İktisat, Kamu Yönetimi, Sosyoloji, Felsefe, Tarih, Türk Dili ve Edebiyatı, Sosyal Hizmet vb.)</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Açık ve Uzaktan Eğitim Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (2)</summary>
+            <ul>
+              <li>Önlisans programları (Adalet, Bilgisayar Programcılığı, Halkla İlişkiler vb.)</li>
+              <li>Lisans programları (İşletme, İktisat, Siyaset Bilimi, Sosyoloji, Felsefe, Tarih, Psikoloji vb.)</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>İlahiyat ve Eğitim Bilimleri Karma Fakülteleri</strong>
+          <details class="bolum">
+            <summary>Bölümler (4)</summary>
+            <ul>
+              <li>İlahiyat</li>
+              <li>Din Kültürü ve Ahlak Bilgisi Öğretmenliği</li>
+              <li>Eğitim Bilimleri</li>
+              <li>Rehberlik ve Psikolojik Danışmanlık</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Savunma Bilimleri / Harp Okulu Fakülteleri</strong>
           <span>Milli Savunma Üniversitesi bünyesinde</span>
+          <details class="bolum">
+            <summary>Bölümler (7)</summary>
+            <ul>
+              <li>Kara Harp Okulu programları</li>
+              <li>Deniz Harp Okulu programları</li>
+              <li>Hava Harp Okulu programları</li>
+              <li>Bilgisayar, Elektrik-Elektronik, Makine ve Endüstri Mühendisliği</li>
+              <li>Uluslararası İlişkiler</li>
+              <li>İşletme</li>
+              <li>Psikoloji</li>
+            </ul>
+          </details>
         </div>
         <div class="card fakulte">
           <strong>Polis / Güvenlik Bilimleri Fakültesi</strong>
+          <details class="bolum">
+            <summary>Bölümler (4)</summary>
+            <ul>
+              <li>Güvenlik Bilimleri</li>
+              <li>Polis Amirliği Eğitimi</li>
+              <li>Adli Bilimler</li>
+              <li>Kriminoloji</li>
+            </ul>
+          </details>
         </div>
-      </div>
+        </div>
+      </details>
     </section>
 
   </main>
@@ -516,6 +1478,12 @@
 
   <script>
     document.getElementById("yil").textContent = new Date().getFullYear();
+
+    function tumGruplar(acik) {
+      document.querySelectorAll(".grup-kutu").forEach(d => { d.open = acik; });
+    }
+    document.getElementById("hepsini-ac").addEventListener("click", () => tumGruplar(true));
+    document.getElementById("hepsini-kapat").addEventListener("click", () => tumGruplar(false));
 
     const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
 
